@@ -1,54 +1,40 @@
-" Minimal vim settings
-
-" Key bindings
-
-" Moving selected text up/down (Shift + J/K)
-vnoremap <S-J> :m '>+1<CR>gv=gv
-vnoremap <S-K> :m '<-2<CR>gv=gv
-" Moving selected text left/right (Shift + H/L)
-vnoremap <S-H> <gv
-vnoremap <S-L> >gv
-
-" Basic
+" vim config
+set nocompatible
+set encoding=utf-8
+filetype plugin indent on
 syntax enable
+set mouse=a
+set ttimeout ttimeoutlen=50
+set hidden
+set backspace=indent,eol,start
 set number
 set relativenumber
-set cursorline
-colorscheme evening 
-
-" Full status line in a single assignment
-set statusline=%F\ %m\ [%{&fileencoding}]\ [%{&fileformat}]\ %=%l:%c/%L
+set scrolloff=8
 set laststatus=2
+set statusline=%<%f\ %h%w%m%r%=%{&fileformat}\ %{&fenc!=''?&fenc:&enc}\ %p%%\ %l:%c\ 
+set wildmenu
+set wildignore+=*.o,*.a,*.so,*/.git/*
 
-" Tab settings 
-set tabstop=4
-set shiftwidth=4
-set expandtab
+" tab
+set expandtab tabstop=4 shiftwidth=4 softtabstop=4
 set autoindent
-set smartindent
 
-" Editing
-set nobackup
+" searching 
+set ignorecase smartcase incsearch hlsearch
+
+" files
 set noswapfile
-set mouse=a
-set hlsearch
+set undofile undodir=~/.vim/undo
 
-" Other
-set incsearch
-set ignorecase
-set smartcase
-set splitright
-set splitbelow
-set wildmode=longest,list,full
-set wrap
-set linebreak
-set formatoptions+=t
-autocmd FileType make setlocal noexpandtab
+" theme
+set background=dark
+colorscheme moonfly
+set cursorline cursorlineopt=number
 
-" Cursor
-" With this option, when running in terminal emulator your cursor will change depending on current editing mode
-if has('gui_running') || &term =~ 'xterm'
-    let &t_SI = "\e[6 q"   " Insert mode - beam cursor '▏'
-    let &t_SR = "\e[4 q"   " Replace mode – underline cursor '▁'
-    let &t_EI = "\e[2 q"   " Normal mode – block cursor '█'
-endif
+" binds
+let mapleader = ' '
+nnoremap <silent> <Esc><Esc> :nohlsearch<CR>
+
+" shift+k/j move selected line up/down
+xnoremap J :m '>+1<CR>gv=gv 
+xnoremap K :m '<-2<CR>gv=gv
